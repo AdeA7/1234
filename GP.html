@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Parole - Coming Soon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-green: #5cb85c; /* A vibrant green similar to the logo */
+            --light-green: #90ee90; /* A lighter green for the inner border effect */
+            --silver-grey-background: #DDDDDD; /* Light grey background from new image */
+            --text-color: #ffffff; /* White for the text in the circle */
+            --dark-green-footer-text: #333333; /* Darker text for copyright */
+            --footer-bg-light-green: #EBF5EB; /* Light green for footer background */
+            --header-bg: rgba(255, 255, 255, 0.9); /* Slightly transparent white for header */
+            --header-link-text: var(--main-green); /* Green text for header links */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--silver-grey-background); /* Updated body background */
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px; /* Adjusted padding to bring elements closer to edges */
+            box-sizing: border-box;
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .header-brand {
+            color: var(--main-green);
+            font-size: 1.8em;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .header-nav {
+            display: flex;
+        }
+
+        .header-link {
+            color: var(--header-link-text);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-left: 20px; /* Adjusted space between links */
+            transition: color 0.3s ease;
+        }
+
+        .header-link:hover {
+            color: var(--light-green); /* Lighter green on hover */
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            /* align-items: center;  Removed for precise vertical adjustment */
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            padding-top: 80px; /* Offset for fixed header */
+            padding-bottom: 80px; /* Offset for fixed footer */
+            box-sizing: border-box;
+            /* Using margin on container for specific vertical placement */
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, var(--main-green) 60%, var(--light-green) 100%);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3),
+                        0 0 0 10px var(--silver-grey-background); /* Using background color for outer ring */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 350px;
+            height: 350px;
+            box-sizing: border-box;
+            margin-top: -100px; /* Adjust this value to move the circle up or down */
+            /* You can adjust -100px to fine-tune its vertical position */
+        }
+
+        p {
+            color: var(--text-color);
+            font-size: 2.2em; /* Adjusted size for "We Are Cooking!" */
+            font-weight: bold; /* Added bold for prominence */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            margin: 0; /* Ensure no extra margin */
+        }
+
+        /* Skyline related CSS removed */
+
+        .footer {
+            width: 100%;
+            text-align: center;
+            padding: 15px 0;
+            background-color: var(--footer-bg-light-green); /* Light green footer background */
+            color: var(--dark-green-footer-text); /* Darker text for general footer text */
+            font-size: 0.9em;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: 20;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column; /* Stacked vertically */
+            align-items: center;
+            gap: 3px; /* Smaller gap for stacked items */
+        }
+
+        .footer-email {
+            color: var(--main-green); /* Green color for the email */
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em; /* Make email slightly larger */
+        }
+        .footer-email:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header {
+                padding: 8px 15px;
+            }
+            .header-brand {
+                font-size: 1.5em;
+            }
+            .header-link {
+                font-size: 1em;
+                margin-left: 15px;
+            }
+            .container {
+                width: 280px;
+                height: 280px;
+                padding: 30px;
+                margin-top: -80px; /* Adjust for smaller screens */
+            }
+            p {
+                font-size: 1.8em;
+            }
+            .footer {
+                padding: 10px 0;
+                font-size: 0.8em;
+            }
+            .footer-email {
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 6px 10px;
+            }
+            .header-brand {
+                font-size: 1.2em;
+            }
+            .header-link {
+                font-size: 0.9em;
+                margin-left: 10px;
+            }
+            .container {
+                width: 220px;
+                height: 220px;
+                padding: 20px;
+                margin-top: -60px; /* Adjust for smallest screens */
+            }
+            p {
+                font-size: 1.5em;
+            }
+            .footer {
+                padding: 8px 0;
+                font-size: 0.7em;
+            }
+            .footer-email {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="header-brand">Green Parole</a>
+        <div class="header-nav">
+            <a href="#" class="header-link" id="aboutUsLink">About Us</a>
+            <a href="#" class="header-link" id="volunteerLink">Volunteer</a>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="container">
+            <p>We Are Cooking!</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="mailto:info@greenparole.org" class="footer-email">info@greenparole.org</a>
+            <span>&copy; 2025 Green Parole. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const aboutUsLink = document.getElementById('aboutUsLink');
+            const volunteerLink = document.getElementById('volunteerLink');
+
+            aboutUsLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Information about Green Parole will be available soon!');
+            });
+
+            volunteerLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Thank you for your interest in volunteering! Please check back soon for more information on how to get involved.');
+            });
+        });
+    </script>
+</body>
+</html>
